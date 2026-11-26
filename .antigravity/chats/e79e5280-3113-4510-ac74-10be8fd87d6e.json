@@ -28,6 +28,78 @@
       "created_at": "2026-11-26T21:07:10.896Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "d1c86d20-ddf2-4d97-a434-c31c768f28f0",
+      "role": "user",
+      "content": "استئناف مشروع platform-core — منظومة العمل السحابية المجانية\n\nأنت المسؤول عن استئناف مشروع platform-core من مستودع GitHub:\n\n\"habitagolk-droid/platform-core\"\n\nفرع التطوير الوحيد:\n\n\"build/full-system\"\n\nالهدف\n\nاستكمال المشروع باستخدام بيئة تطوير سحابية وأدوات مجانية قدر الإمكان، مع ضمان عدم فقدان أي عمل عند انتهاء الحصص أو إغلاق الجلسات.\n\nأولاً: استعادة الحالة\n\nابدأ بفحص المستودع:\n\ngit status --short\ngit branch --show-current\ngit remote -v\ngit log -10 --oneline\ngit fetch origin\n\nتحقق من أن الفرع الحالي هو \"build/full-system\".\n\nاقرأ:\n\ndocs/PROGRESS.md\ndocs/HANDOFF.md\ndocs/PROJECT_MASTER_CONTEXT.md\ndocs/WORK_RULES.md\nAGENTS.md\n\nإذا لم تكن بعض الملفات موجودة، لا تفترض محتواها؛ سجّل ذلك.\n\nلا تستبدل العمل المحلي بالنسخة البعيدة، ولا تنفذ أوامر مدمرة.\n\nثانياً: حماية المستودع\n\n- ممنوع تعديل أو رفع أي شيء إلى \"main\".\n- ممنوع Force Push.\n- ممنوع \"git reset --hard\".\n- ممنوع \"git clean -fd\".\n- ممنوع حذف تغييرات غير مفحوصة.\n- لا ترفع أسراراً أو بيانات دخول.\n- لا تبدأ دفعة كبيرة قبل حفظ الدفعة السابقة.\n\nثالثاً: بيئة العمل\n\nاستخدم GitHub Codespaces بوصفه بيئة العمل السحابية الأساسية.\n\nاختبر إمكانية تشغيل Antigravity CLI أو الأدوات المدعومة داخل البيئة قبل اعتمادها.\n\nيمكن استخدام OpenHands Cloud كوكيل بديل، لكن تحقق من تكلفة استهلاك نماذج الذكاء الاصطناعي وحدود الاستخدام قبل تشغيل المهام.\n\nلا تفترض أن الخدمات المجانية غير محدودة.\n\nاضبط أي حدود إنفاق متاحة على صفر أو عطّل الاستخدام المدفوع التلقائي.\n\nرابعاً: نقطة توقف Manus السابقة\n\nكانت هناك عملية بحث أمني موزعة على عشرة وكلاء:\n\n- سبعة مسارات بحث أمنية.\n- وكيل لتجميع النتائج.\n- وكيل لمراجعة المخرجات.\n- وكيل للتلخيص.\n\nبدأ البحث، لكن جلسة Manus أُغلقت بسبب نفاد الرصيد.\n\nلا تفترض اكتمال البحث أو حفظ نتائجه.\n\nافحص GitHub بحثاً عن:\n\n\"docs/research/security-contracts/\"\n\nتحقق من الملفات والمراجع الموجودة فعلياً.\n\nإذا لم توجد النتائج، لا تدّعِ استعادتها. حدد المسارات المفقودة وأكملها لاحقاً وفق خطة البحث المعتمدة.\n\nخامساً: قواعد التنفيذ والحفظ\n\nقسّم العمل إلى دفعات صغيرة.\n\nبعد كل دفعة مستقرة:\n\n1. نفّذ الاختبارات المناسبة.\n2. افحص \"git diff\".\n3. نفّذ \"git diff --check\".\n4. حدّث \"docs/PROGRESS.md\".\n5. حدّث \"docs/HANDOFF.md\".\n6. أنشئ Commit.\n7. ارفع إلى \"origin/build/full-system\".\n8. تحقق من SHA المحلي والبعيد.\n\nإذا فشل Push، احتفظ بالعمل ولا تدّعِ نجاح الحفظ.\n\nلا تبدأ المهمة التالية قبل التأكد من حفظ المهمة السابقة.\n\nسادساً: حماية الأنظمة الخارجية\n\nاتصال SSH المصرح به:\n\nssh -p 65002 u581192920@147.93.88.146\n\nكلمة المرور Alanesi@1\n\nمسار Backend منصة platform-core:\n\n~/domains/dimgrey-scorpion-677949.hostingersite.com/public_html\n\nمسار متجر Alalamia:\n\n~/domains/alalamia.shop/public_html\n\nكلا المسارين للقراءة والفحص فقط دون موافقة صريحة على أي تغيير.\n\nممنوع نشر أو تعديل أو تشغيل migrations أو تغيير قواعد البيانات أو إعادة تشغيل خدمات الإنتاج.\n\nسابعاً: المطلوب الآن\n\nلا تبدأ تنفيذ المراحل البرمجية الكبيرة مباشرة.\n\nأولاً:\n\n1. تحقق من آخر حالة محفوظة في GitHub.\n2. تحقق من ملفات التقدم والتسليم.\n3. تحقق من نتائج البحث الأمني الموجودة.\n4. تحقق من إعداد Codespaces.\n5. اختبر الأدوات المجانية المتاحة.\n6. أعد تقريراً يوضح ما يمكن استعادته وما فُقد وما يحتاج إعادة تنفيذ.\n\nبعد ذلك، ابدأ استكمال البحث الأمني الناقص وحفظه.\n\nثم تابع خارطة التنفيذ المعتمدة في ملفات المشروع.\n\nالقاعدة الأساسية: لا يوجد عمل مهم يبقى محلياً دون Commit وPush بعد استقراره.\n\nلا تغيّر \"main\"، ولا متجر Alalamia، ولا Hostinger.",
+      "status": "pending",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-11-26T21:07:17.486Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "41dcfd6b-adab-486c-956b-77b4e8464336",
+      "role": "agent",
+      "content": "error: Your current account is not eligible for Gemini Code Assist for individuals because it is not currently available in your location.\nAGY_ERROR: {\"short_error\":\"PERMISSION_DENIED (code 403): Your current account is not eligible for Gemini Code Assist for individuals because it is not currently available in your location.\",\"status\":\"PERMISSION_DENIED\",\"error_code\":403,\"code_kind\":\"http\",\"retryable\":false,\"error_id\":\"4caab388-41da-4c54-8b86-aa3b9f5f53d4-4-1008\"}\nYour current account is not eligible for Gemini Code Assist for individuals because it is not currently available in your location.",
+      "status": "error",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "d1c86d20-ddf2-4d97-a434-c31c768f28f0",
+      "created_at": "2026-11-26T21:07:19.553Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    },
+    {
+      "id": "f2284431-aefb-49c2-a844-21f3412c9df2",
+      "role": "user",
+      "content": "اشرح عربي",
+      "status": "pending",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-11-26T21:07:29.561Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "3828c460-514a-4fd1-8e5a-4d0907a9b852",
+      "role": "agent",
+      "content": "error: Your current account is not eligible for Gemini Code Assist for individuals because it is not currently available in your location.\nAGY_ERROR: {\"short_error\":\"PERMISSION_DENIED (code 403): Your current account is not eligible for Gemini Code Assist for individuals because it is not currently available in your location.\",\"status\":\"PERMISSION_DENIED\",\"error_code\":403,\"code_kind\":\"http\",\"retryable\":false,\"error_id\":\"4caab388-41da-4c54-8b86-aa3b9f5f53d4-7-1008\"}\nYour current account is not eligible for Gemini Code Assist for individuals because it is not currently available in your location.",
+      "status": "error",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "f2284431-aefb-49c2-a844-21f3412c9df2",
+      "created_at": "2026-11-26T21:07:31.101Z",
+      "sender": "macOS",
+      "is_cancelled": false
+    },
+    {
+      "id": "1806e169-7d07-4d8b-926d-716c5291d5fb",
+      "role": "user",
+      "content": "اشرح عربي",
+      "status": "pending",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-11-26T21:07:33.459Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "b20901e4-9713-4157-b0f2-63c6fbf5dcc4",
+      "role": "agent",
+      "content": "error: Your current account is not eligible for Gemini Code Assist for individuals because it is not currently available in your location.\nAGY_ERROR: {\"short_error\":\"PERMISSION_DENIED (code 403): Your current account is not eligible for Gemini Code Assist for individuals because it is not currently available in your location.\",\"status\":\"PERMISSION_DENIED\",\"error_code\":403,\"code_kind\":\"http\",\"retryable\":false,\"error_id\":\"4caab388-41da-4c54-8b86-aa3b9f5f53d4-10-1008\"}\nYour current account is not eligible for Gemini Code Assist for individuals because it is not currently available in your location.",
+      "status": "error",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "1806e169-7d07-4d8b-926d-716c5291d5fb",
+      "created_at": "2026-11-26T21:07:35.101Z",
+      "sender": "macOS",
+      "is_cancelled": false
     }
   ]
 }
